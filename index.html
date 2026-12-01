@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NitroZone Vzla · Tu Zona de Poder · Accesorios de tuning en Caracas</title>
+<meta name="description" content="NitroZone Vzla: accesorios de tuning y personalización para tu carro. Portaplacas, puntas de escape, emblemas LED, fundas de volante, pedales y más. Delivery en Caracas y envíos a toda Venezuela.">
+<meta property="og:title" content="NitroZone Vzla · Tu Zona de Poder">
+<meta property="og:description" content="Accesorios virales de tuning y personalización. Delivery en Caracas y envíos a toda Venezuela.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Saira:ital,wght@0,600;0,700;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#111111; --negro-2:#181818; --negro-3:#202020;
+    --blanco:#ffffff; --gris:#a3a3a3; --rojo:#E9241B; --rojo-osc:#b81a13; --verde:#22c55e;
+    --radio:18px; --max:1220px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{background:var(--negro);color:var(--blanco);font-family:'Rajdhani',sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3,.display{font-family:'Saira',sans-serif;font-style:italic;font-weight:900;line-height:1;letter-spacing:-.5px;text-transform:uppercase}
+  .eyebrow{font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--rojo);font-size:14px}
+  .rojo{color:var(--rojo)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:'Saira',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:17px;padding:15px 28px;border-radius:12px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;cursor:pointer;border:0}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn-rojo{background:var(--rojo);color:#fff;box-shadow:0 10px 30px -10px rgba(233,36,27,.7)}
+  .btn-rojo:hover{background:var(--rojo-osc);transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(233,36,27,.85)}
+  .btn-borde{border:2px solid rgba(255,255,255,.25);color:#fff}
+  .btn-borde:hover{border-color:#fff;transform:translateY(-2px)}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.solido{background:rgba(17,17,17,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.07)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .marca{display:flex;align-items:center;gap:12px}
+  .marca img{width:50px;height:50px}
+  .marca span{font-family:'Saira';font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase}
+  .marca span b{color:var(--rojo);font-weight:900}
+  .menu{display:flex;gap:30px;align-items:center;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:15px}
+  .menu a:not(.btn){opacity:.8;transition:opacity .2s,color .2s}
+  .menu a:not(.btn):hover{opacity:1;color:var(--rojo)}
+  .menu .btn{padding:10px 20px;font-size:15px}
+  .hamb{display:none;background:none;border:0;cursor:pointer}
+  .hamb svg{width:30px;height:30px}
+
+  /* Hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 90px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(60% 60% at 78% 45%, rgba(233,36,27,.28), transparent 70%),
+      radial-gradient(40% 50% at 10% 90%, rgba(233,36,27,.10), transparent 70%);}
+  .hero .rayas{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.018) 60px 61px);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(46px,7vw,100px);margin:18px 0 24px}
+  .hero h1 .rojo{display:block}
+  .hero p.lead{font-size:21px;color:#d6d6d6;max-width:540px;margin-bottom:36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .chips{display:flex;gap:12px 26px;margin-top:42px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:10px;font-weight:600;color:#cfcfcf;font-size:16px}
+  .chip svg{width:22px;height:22px;color:var(--rojo)}
+
+  /* Collage del hero */
+  .collage{position:relative;justify-self:center;width:min(500px,100%);aspect-ratio:1}
+  .collage .logo{position:absolute;top:24%;left:24%;width:52%;height:auto;z-index:2;filter:drop-shadow(0 30px 60px rgba(233,36,27,.45));animation:flotar 6s ease-in-out infinite}
+  .collage .orb{position:absolute;inset:6%;border-radius:50%;border:2px dashed rgba(233,36,27,.35);animation:girar 50s linear infinite}
+  .collage .p{position:absolute;width:31%;aspect-ratio:1;background:#fff;border-radius:22px;padding:10px;box-shadow:0 20px 40px -12px rgba(0,0,0,.7);animation:flotar 7s ease-in-out infinite}
+  .collage .p img{width:100%;height:100%;object-fit:contain}
+  .collage .p1{top:0;left:4%;transform:rotate(-8deg);animation-delay:-1s}
+  .collage .p2{top:4%;right:0;transform:rotate(7deg);animation-delay:-3s}
+  .collage .p3{bottom:2%;left:0;transform:rotate(6deg);animation-delay:-2s}
+  .collage .p4{bottom:0;right:6%;transform:rotate(-6deg);animation-delay:-4s}
+  @keyframes flotar{50%{translate:0 -12px}}
+  @keyframes girar{to{rotate:360deg}}
+
+  /* Franja */
+  .franja{background:var(--rojo);transform:skewY(-2deg);margin:-30px 0 0;padding:18px 0;overflow:hidden;position:relative;z-index:2}
+  .franja .pista{display:flex;gap:48px;white-space:nowrap;animation:correr 32s linear infinite;width:max-content}
+  .franja span{font-family:'Saira';font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase;display:inline-flex;align-items:center;gap:48px}
+  .franja span::after{content:"";width:10px;height:10px;background:#fff;transform:rotate(45deg)}
+  @keyframes correr{to{transform:translateX(-50%)}}
+
+  section{padding:110px 0}
+  .titulo{max-width:760px;margin-bottom:46px}
+  .titulo h2{font-size:clamp(38px,5vw,64px);margin:12px 0 16px}
+  .titulo p{color:var(--gris);font-size:19px}
+
+  /* Nuevo: cuidado */
+  .nuevo{padding-top:140px}
+  .nuevo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .flyer{border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(233,36,27,.55);border:1px solid rgba(233,36,27,.5)}
+  .badge-nuevo{display:inline-block;background:var(--rojo);color:#fff;font-weight:700;font-size:13px;letter-spacing:.2em;padding:6px 12px;border-radius:8px;text-transform:uppercase}
+  .lista-cuidado{list-style:none;display:grid;gap:12px;margin:26px 0 30px}
+  .lista-cuidado li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;background:var(--negro-2);border:1px solid rgba(255,255,255,.07);border-radius:14px}
+  .lista-cuidado b{font-family:'Saira';font-style:italic;font-weight:800;font-size:19px;text-transform:uppercase;display:block;line-height:1.1}
+  .lista-cuidado small{color:var(--gris);font-size:15px}
+  .lista-cuidado .pr{font-family:'Saira';font-style:italic;font-weight:900;font-size:28px;white-space:nowrap}
+  .lista-cuidado li.combo{border-color:var(--rojo);background:linear-gradient(90deg,rgba(233,36,27,.2),rgba(233,36,27,.04))}
+  .lista-cuidado li.combo .pr{color:var(--rojo)}
+
+  /* Catálogo */
+  .catalogo{background:var(--negro-2)}
+  .herram{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+  .buscar{position:relative;flex:1;min-width:240px;max-width:420px}
+  .buscar input{width:100%;background:var(--negro);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px 14px 46px;color:#fff;font:600 17px 'Rajdhani';outline:none;transition:border-color .2s}
+  .buscar input:focus{border-color:var(--rojo)}
+  .buscar svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--gris)}
+  .toggle{display:flex;align-items:center;gap:10px;font-weight:600;color:#cfcfcf;cursor:pointer;user-select:none}
+  .toggle input{appearance:none;width:44px;height:24px;border-radius:999px;background:#333;position:relative;cursor:pointer;transition:background .2s}
+  .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+  .toggle input:checked{background:var(--rojo)}
+  .toggle input:checked::after{left:23px}
+  .cats{display:flex;gap:10px;overflow-x:auto;padding:4px 0 18px;margin-bottom:18px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{flex:none;background:var(--negro);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s;color:#ddd}
+  .cats button:hover{border-color:rgba(255,255,255,.4)}
+  .cats button.activo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  .cats button span{opacity:.6;margin-left:4px}
+  .grid-prod{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .prod{position:relative;background:var(--negro);border:1px solid rgba(255,255,255,.07);border-radius:var(--radio);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .prod:hover{transform:translateY(-5px);border-color:rgba(233,36,27,.6);box-shadow:0 20px 40px -20px rgba(233,36,27,.5)}
+  .prod .foto{aspect-ratio:1;background:#fff;display:grid;place-items:center;padding:16px;position:relative;overflow:hidden}
+  .prod .foto img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
+  .prod:hover .foto img{transform:scale(1.06)}
+  .prod .foto.oscura{padding:0;background:#000}
+  .prod .foto.oscura img{object-fit:contain}
+  .prod .foto.sin{background:radial-gradient(circle at 50% 40%,#2a2a2a,#121212)}
+  .prod .foto.sin img{width:46%;height:auto;opacity:.85}
+  .etq{position:absolute;top:12px;left:12px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:7px;z-index:1}
+  .etq.ok{background:rgba(34,197,94,.14);color:#15803d;border:1px solid rgba(34,197,94,.45)}
+  .foto.oscura .etq.ok,.foto.sin .etq.ok{background:rgba(0,0,0,.6);color:#4ade80}
+  .etq.agot{background:#3a3a3a;color:#fff}
+  .etq.nv{left:auto;right:12px;background:var(--rojo);color:#fff}
+  .prod.agotado .foto img{filter:grayscale(1);opacity:.55}
+  .prod .info{padding:18px 18px 18px;display:flex;flex-direction:column;flex:1}
+  .prod .cat{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo);margin-bottom:6px}
+  .prod h3{font-family:'Saira';font-style:normal;font-weight:700;text-transform:none;letter-spacing:0;font-size:18px;line-height:1.2;margin-bottom:8px}
+  .prod p{color:var(--gris);font-size:15px;line-height:1.4;flex:1}
+  .prod .pie{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:16px}
+  .precio{font-family:'Saira';font-style:italic;font-weight:900;font-size:28px;line-height:1}
+  .precio small{display:block;font-family:'Rajdhani';font-style:normal;font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--gris);margin-top:5px}
+  .precio .u{font-size:15px;font-style:normal;font-family:'Rajdhani';font-weight:700;color:#cfcfcf;display:block;margin-bottom:3px}
+  .pedir{display:inline-flex;align-items:center;gap:7px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#fff;background:var(--rojo);padding:10px 13px;border-radius:10px;transition:background .2s;white-space:nowrap}
+  .pedir:hover{background:var(--rojo-osc)}
+  .pedir svg{width:18px;height:18px}
+  .agotado .pedir{background:#2c2c2c}
+  .agotado .pedir:hover{background:#3a3a3a}
+  .vacio{grid-column:1/-1;text-align:center;color:var(--gris);padding:60px 0}
+  .nota-cat{margin-top:34px;text-align:center;color:var(--gris)}
+  .nota-cat a{color:var(--rojo);font-weight:700;border-bottom:1px solid}
+
+  /* Beneficios */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .ben{padding:30px 24px;border-left:3px solid var(--rojo);background:rgba(255,255,255,.025);border-radius:0 var(--radio) var(--radio) 0}
+  .ben svg{width:38px;height:38px;color:var(--rojo);margin-bottom:18px}
+  .ben h3{font-size:22px;margin-bottom:10px}
+  .ben p{color:var(--gris);font-size:16px}
+
+  /* Cómo comprar */
+  .comprar{background:var(--negro-2)}
+  .pago{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .pasos{list-style:none;display:grid;gap:22px}
+  .pasos li{display:flex;gap:18px;align-items:flex-start}
+  .pasos .n{font-family:'Saira';font-style:italic;font-weight:900;font-size:30px;color:var(--rojo);min-width:44px;line-height:1}
+  .pasos h4{font-family:'Saira';font-style:italic;font-weight:800;text-transform:uppercase;font-size:20px;margin-bottom:2px}
+  .pasos p{color:var(--gris);font-size:16px}
+  .caja{background:var(--negro);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px}
+  .caja + .caja{margin-top:18px}
+  .caja h3{font-size:22px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .caja h3 svg{width:26px;height:26px;color:var(--rojo)}
+  .metodos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .metodos span{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--negro-3);font-weight:700}
+  .metodos svg{width:18px;height:18px;color:var(--verde);flex:none}
+  .caja .nota{margin-top:14px;color:var(--gris);font-size:15px}
+  .envio{display:grid;gap:12px}
+  .envio div{display:flex;gap:14px;align-items:flex-start}
+  .envio svg{width:24px;height:24px;color:var(--rojo);flex:none;margin-top:2px}
+  .envio b{display:block;font-size:18px}
+  .envio small{color:var(--gris);font-size:15px}
+
+  /* Contacto */
+  .grid-contacto{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch}
+  .datos{display:grid;gap:14px;align-content:start}
+  .dato{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:var(--radio);background:var(--negro-2);border:1px solid rgba(255,255,255,.07);transition:border-color .2s,transform .2s}
+  a.dato:hover{border-color:var(--rojo);transform:translateX(4px)}
+  .dato .ico{width:50px;height:50px;border-radius:14px;background:rgba(233,36,27,.12);display:grid;place-items:center;color:var(--rojo);flex:none}
+  .dato .ico svg{width:25px;height:25px}
+  .dato small{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);font-weight:700}
+  .dato strong{font-size:21px;font-weight:700}
+  .mapa{border-radius:var(--radio);overflow:hidden;border:1px solid rgba(255,255,255,.08);min-height:400px}
+  .mapa iframe{width:100%;height:100%;min-height:400px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+
+  .cta-final{text-align:center;position:relative;overflow:hidden;background:var(--negro-2)}
+  .cta-final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 100%,rgba(233,36,27,.25),transparent 70%)}
+  .cta-final .wrap{position:relative}
+  .cta-final h2{font-size:clamp(40px,6vw,84px);margin:14px 0 24px}
+  .cta-final p{color:#cfcfcf;font-size:20px;margin-bottom:36px}
+
+  footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;color:#777;font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer .marca img{width:38px;height:38px}
+  footer .marca span{font-size:18px;color:#fff}
+  footer .redes{display:flex;gap:12px}
+  footer .redes a{width:40px;height:40px;border-radius:10px;background:var(--negro-2);display:grid;place-items:center;color:#ccc;transition:color .2s,background .2s}
+  footer .redes a:hover{background:var(--rojo);color:#fff}
+  footer .redes svg{width:20px;height:20px}
+
+  .wa-flot{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s}
+  .wa-flot:hover{transform:scale(1.08)}
+  .wa-flot svg{width:34px;height:34px;color:#fff}
+  .wa-flot::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:pulso 2.4s ease-out infinite;z-index:-1}
+  @keyframes pulso{to{transform:scale(1.7);opacity:0}}
+
+  .rev{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .rev.ver{opacity:1;transform:none}
+
+  @media (max-width:1100px){ .grid-prod{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:980px){
+    .hero-grid,.pago,.grid-contacto,.nuevo-grid{grid-template-columns:1fr}
+    .collage{order:-1;width:min(340px,85%)}
+    .hero{text-align:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .hero-ctas,.chips{justify-content:center}
+    .grid-prod{grid-template-columns:repeat(2,1fr)}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .flyer{max-width:480px;margin:0 auto}
+    .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;gap:0;background:rgba(17,17,17,.97);padding:10px 24px 26px;transform:translateY(-130%);transition:transform .35s;border-bottom:1px solid rgba(255,255,255,.08)}
+    .menu.abierto{transform:none}
+    .menu a:not(.btn){padding:16px 0;width:100%;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+    .menu .btn{margin-top:18px}
+    .hamb{display:block}
+  }
+  @media (max-width:620px){
+    body{font-size:17px}
+    section{padding:80px 0}
+    .nuevo{padding-top:110px}
+    .grid-prod{gap:12px}
+    .grid-4,.metodos{grid-template-columns:1fr}
+    .prod .info{padding:14px 12px}
+    .prod h3{font-size:15.5px}
+    .prod p{display:none}
+    .prod .cat{font-size:10.5px}
+    .prod .pie{flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;padding-top:6px}
+    .precio{font-size:23px}
+    .pedir{justify-content:center}
+    .etq{font-size:10px;padding:4px 7px;top:8px;left:8px}
+    .etq.nv{right:8px}
+    .marca span{font-size:19px}
+    .hero .btn{width:100%;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .rev{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.620-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.040 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.370 9.370 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.3 11.3 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.1-2.8V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-moto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h6l2-6h-5l-3 6M14 6h3l1.5 5"/></g></symbol>
+  <symbol id="i-caja" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></g></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="marca" aria-label="NitroZone Vzla, inicio">
+      <img src="img/logo.png" alt="Logo NitroZone Vzla">
+      <span>Nitro<b>Zone</b></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#nuevo">Lo nuevo</a>
+      <a href="#comprar">Cómo comprar</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-rojo wa" href="#" data-msg="Hola NitroZone, quiero información sobre sus accesorios"><svg><use href="#i-wa"/></svg>Escríbenos</a>
+    </nav>
+    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="rayas"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Tu zona de poder · Caracas</span>
+      <h1>Accesorios<span class="rojo">virales</span>para tu carro</h1>
+      <p class="lead">Tuning y personalización: portaplacas, puntas de escape, emblemas LED, fundas de volante, pedales y mucho más. Delivery en Caracas y envíos a toda Venezuela.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-rojo" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-borde wa" href="#" data-msg="Hola NitroZone, quiero hacer un pedido"><svg><use href="#i-wa"/></svg>Pide por WhatsApp</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><svg><use href="#i-moto"/></svg>Delivery en Caracas</span>
+        <span class="chip"><svg><use href="#i-caja"/></svg>Envíos a toda Venezuela</span>
+        <span class="chip"><svg><use href="#i-card"/></svg>Pago móvil · Binance · Efectivo</span>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="p p1"><img src="img/productos/punta-de-escape-quemada.jpg" alt=""></div>
+      <div class="p p2"><img src="img/productos/emblema-parrilla-led-toyota.jpg" alt=""></div>
+      <div class="p p3"><img src="img/productos/set-de-pedales-antideslizantes-automatico.jpg" alt=""></div>
+      <div class="p p4"><img src="img/productos/portaplaca-marco-chevrolet-ss.jpg" alt=""></div>
+      <img class="logo" src="img/logo.png" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="franja" aria-hidden="true">
+  <div class="pista">
+    <span>Portaplacas</span><span>Puntas de escape</span><span>Emblemas LED</span><span>Fundas de volante</span><span>Pedales</span><span>Aletas tiburón</span><span>Cuidado del vehículo</span>
+    <span>Portaplacas</span><span>Puntas de escape</span><span>Emblemas LED</span><span>Fundas de volante</span><span>Pedales</span><span>Aletas tiburón</span><span>Cuidado del vehículo</span>
+  </div>
+</div>
+
+<!-- NUEVO -->
+<section class="nuevo" id="nuevo">
+  <div class="wrap nuevo-grid">
+    <div class="flyer rev"><img src="img/productos/linea-cuidado.jpg" alt="Línea de cuidado profesional NitroZone: Tire Gloss, Hydro-Foam y Engine Degreaser"></div>
+    <div class="rev">
+      <span class="badge-nuevo">Nuevo</span>
+      <h2 class="display" style="font-size:clamp(36px,4.6vw,60px);margin:16px 0 14px">Cuidado profesional <span class="rojo">para tu vehículo</span></h2>
+      <p style="color:var(--gris);font-size:19px">Nuestra propia línea de limpieza. Limpia, protege y dale un brillo superior a tu carro o moto. Presentación de 500 ml, lista para usar.</p>
+      <ul class="lista-cuidado">
+        <li><div><b>Tire Gloss</b><small>Abrillantador de llantas y plásticos · protección UV</small></div><span class="pr">$6</span></li>
+        <li><div><b>Hydro-Foam</b><small>Champú automotriz · espuma activa</small></div><span class="pr">$5</span></li>
+        <li><div><b>Engine Degreaser</b><small>Desengrasante de motores y chasis</small></div><span class="pr">$5</span></li>
+        <li class="combo"><div><b>Combo especial · los 3</b><small>Ahorra en el mantenimiento completo de tu nave</small></div><span class="pr">$14,99</span></li>
+      </ul>
+      <a class="btn btn-rojo wa" href="#" data-msg="Hola NitroZone, quiero el Combo de Cuidado Profesional (Tire Gloss + Hydro-Foam + Engine Degreaser) por $14,99"><svg><use href="#i-wa"/></svg>Quiero el combo</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="catalogo" id="catalogo">
+  <div class="wrap">
+    <div class="titulo rev">
+      <span class="eyebrow">Catálogo</span>
+      <h2>Elige tu <span class="rojo">próximo upgrade</span></h2>
+      <p>Toca <b>Pedir</b> y te llega a WhatsApp el producto listo para confirmar. Precios en dólares a tasa BCV.</p>
+    </div>
+    <div class="herram">
+      <label class="buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Busca: Toyota, escape, LED…" aria-label="Buscar productos">
+      </label>
+      <label class="toggle"><input type="checkbox" id="soloDisp"> Solo disponibles</label>
+    </div>
+    <div class="cats" id="cats" role="tablist" aria-label="Categorías"></div>
+    <div class="grid-prod" id="grid"></div>
+    <p class="nota-cat">¿No encuentras lo que buscas? <a class="wa" href="#" data-msg="Hola NitroZone, estoy buscando un accesorio que no vi en la web:">Pregúntanos</a> y te decimos si lo conseguimos.</p>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section id="porque">
+  <div class="wrap">
+    <div class="titulo rev">
+      <span class="eyebrow">Por qué NitroZone</span>
+      <h2>Hecho para los que <span class="rojo">aman su carro</span></h2>
+    </div>
+    <div class="grid-4">
+      <div class="ben rev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <h3>Lo más viral</h3>
+        <p>Los accesorios que se están poniendo de moda, para que tu carro destaque.</p>
+      </div>
+      <div class="ben rev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3>Para tu marca</h3>
+        <p>Modelos para Toyota, Chevrolet, Ford, Hyundai, Honda, Mazda, Kia, Jeep y más.</p>
+      </div>
+      <div class="ben rev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>
+        <h3>Precios claros</h3>
+        <p>Precios publicados a tasa BCV y varias formas de pago para tu comodidad.</p>
+      </div>
+      <div class="ben rev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>Trato directo</h3>
+        <p>Hablas con nosotros por WhatsApp y te asesoramos qué le queda mejor a tu carro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO COMPRAR -->
+<section class="comprar" id="comprar">
+  <div class="wrap pago">
+    <div class="rev">
+      <span class="eyebrow">Cómo comprar</span>
+      <h2 class="display" style="font-size:clamp(38px,5vw,64px);margin:12px 0 30px">Fácil y <span class="rojo">rápido</span></h2>
+      <ol class="pasos">
+        <li><span class="n">01</span><div><h4>Elige tus productos</h4><p>Revisa el catálogo y toca «Pedir» en lo que te guste.</p></div></li>
+        <li><span class="n">02</span><div><h4>Confirma por WhatsApp</h4><p>Te confirmamos disponibilidad, color y el total a la tasa del día.</p></div></li>
+        <li><span class="n">03</span><div><h4>Paga como prefieras</h4><p>Efectivo en dólares o bolívares, pago móvil o Binance.</p></div></li>
+        <li><span class="n">04</span><div><h4>Recíbelo</h4><p>Delivery en Caracas o envío por encomienda a tu ciudad.</p></div></li>
+      </ol>
+    </div>
+    <div class="rev">
+      <div class="caja">
+        <h3><svg><use href="#i-card"/></svg>Métodos de pago</h3>
+        <div class="metodos">
+          <span><svg><use href="#i-check"/></svg>Efectivo USD</span>
+          <span><svg><use href="#i-check"/></svg>Efectivo Bs</span>
+          <span><svg><use href="#i-check"/></svg>Pago móvil</span>
+          <span><svg><use href="#i-check"/></svg>Binance</span>
+        </div>
+        <p class="nota">Precios a la tasa del Banco Central de Venezuela (BCV).</p>
+      </div>
+      <div class="caja">
+        <h3><svg><use href="#i-caja"/></svg>Entregas y envíos</h3>
+        <div class="envio">
+          <div><svg><use href="#i-moto"/></svg><span><b>Delivery en Caracas</b><small>Caracas y área metropolitana. Costo adicional según la zona.</small></span></div>
+          <div><svg><use href="#i-caja"/></svg><span><b>Envíos a toda Venezuela</b><small>Por encomienda a tu ciudad.</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="titulo rev">
+      <span class="eyebrow">Contacto</span>
+      <h2>Hablemos de <span class="rojo">tu carro</span></h2>
+      <p>Escríbenos, síguenos en redes y entérate primero de lo nuevo.</p>
+    </div>
+    <div class="grid-contacto">
+      <div class="datos rev">
+        <a class="dato wa" href="#" data-msg="Hola NitroZone, quiero información">
+          <div class="ico"><svg><use href="#i-wa"/></svg></div>
+          <div><small>WhatsApp</small><strong>+58 424-118-9323</strong></div>
+        </a>
+        <a class="dato" href="https://instagram.com/nitrozonevzla" target="_blank" rel="noopener">
+          <div class="ico"><svg><use href="#i-ig"/></svg></div>
+          <div><small>Instagram</small><strong>@nitrozonevzla</strong></div>
+        </a>
+        <a class="dato" href="https://www.tiktok.com/@nitrozonevzla" target="_blank" rel="noopener">
+          <div class="ico"><svg><use href="#i-tt"/></svg></div>
+          <div><small>TikTok</small><strong>@nitrozonevzla</strong></div>
+        </a>
+        <div class="dato">
+          <div class="ico"><svg><use href="#i-pin"/></svg></div>
+          <div><small>Ubicación</small><strong>Caracas, Venezuela</strong></div>
+        </div>
+      </div>
+      <div class="mapa rev">
+        <iframe title="Mapa de Caracas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Chuao,+Caracas,+Venezuela&z=13&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap rev">
+    <span class="eyebrow">¿Listo?</span>
+    <h2>Dale poder<br><span class="rojo">a tu carro</span></h2>
+    <p>Escríbenos y coordinamos tu pedido.</p>
+    <a class="btn btn-rojo wa" href="#" data-msg="Hola NitroZone, quiero darle poder a mi carro. ¿Me ayudan con un pedido?"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#inicio" class="marca"><img src="img/logo.png" alt=""><span>Nitro<b class="rojo">Zone</b> Vzla</span></a>
+    <span>© <span id="anio"></span> NitroZone Vzla · Tu Zona de Poder · Caracas</span>
+    <div class="redes">
+      <a href="https://instagram.com/nitrozonevzla" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://www.tiktok.com/@nitrozonevzla" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+      <a class="wa" href="#" data-msg="Hola NitroZone" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flot wa" href="#" data-msg="Hola NitroZone, vengo de la web" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="productos.js"></script>
+<script>
+  const WA = '584241189323';
+  const waLink = msg => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  const precio = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ','));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function activarWA(root = document) {
+    root.querySelectorAll('a.wa').forEach(a => {
+      a.href = waLink(a.dataset.msg || 'Hola NitroZone');
+      a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+
+  // ---- Catálogo ----
+  const P = window.PRODUCTOS || [];
+  const grid = document.getElementById('grid'), catsEl = document.getElementById('cats');
+  const q = document.getElementById('q'), soloDisp = document.getElementById('soloDisp');
+  let cat = 'Todos';
+  const categorias = ['Todos', ...new Set(P.map(p => p.categoria))];
+
+  catsEl.innerHTML = categorias.map(c => {
+    const n = c === 'Todos' ? P.length : P.filter(p => p.categoria === c).length;
+    return `<button role="tab" data-c="${esc(c)}" class="${c === cat ? 'activo' : ''}">${esc(c)}<span>${n}</span></button>`;
+  }).join('');
+  catsEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    cat = b.dataset.c;
+    catsEl.querySelectorAll('button').forEach(x => x.classList.toggle('activo', x === b));
+    pintar();
+  });
+
+  function tarjeta(p) {
+    const agot = p.estado === 'AGOTADO';
+    const oscura = /cuidado|tire-gloss|hydro|engine/.test(p.foto || '');
+    const foto = p.foto
+      ? `<div class="foto${oscura ? ' oscura' : ''}"><img loading="lazy" src="${esc(p.foto)}" alt="${esc(p.nombre)}">`
+      : `<div class="foto sin"><img loading="lazy" src="img/logo.png" alt="">`;
+    const pr = p.par
+      ? `<div class="precio"><span class="u">Unidad ${precio(p.unidad)}</span>${precio(p.par)}<small>EL PAR · TASA BCV</small></div>`
+      : `<div class="precio">${precio(p.precio)}<small>TASA BCV</small></div>`;
+    const msg = agot
+      ? `Hola NitroZone, vi en la web el producto "${p.nombre}" que aparece agotado. ¿Cuándo les llega?`
+      : `Hola NitroZone, quiero pedir: ${p.nombre}${p.par ? ' (unidad $' + p.unidad + ' / par $' + p.par + ')' : ' — ' + precio(p.precio)}. ¿Está disponible?`;
+    return `<article class="prod${agot ? ' agotado' : ''}">
+      ${foto}
+        <span class="etq ${agot ? 'agot' : 'ok'}">${agot ? 'Agotado' : 'Disponible'}</span>
+        ${p.nuevo ? '<span class="etq nv">Nuevo</span>' : ''}
+      </div>
+      <div class="info">
+        <span class="cat">${esc(p.categoria)}</span>
+        <h3>${esc(p.nombre)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="pie">${pr}
+          <a class="pedir" href="${waLink(msg)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${agot ? 'Avísame' : 'Pedir'}</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  function pintar() {
+    const t = norm(q.value.trim());
+    const lista = P.filter(p =>
+      (cat === 'Todos' || p.categoria === cat) &&
+      (!soloDisp.checked || p.estado !== 'AGOTADO') &&
+      (!t || norm(p.nombre + ' ' + p.desc + ' ' + p.categoria).includes(t))
+    ).sort((a, b) => (a.estado === 'AGOTADO') - (b.estado === 'AGOTADO'));
+    grid.innerHTML = lista.length ? lista.map(tarjeta).join('')
+      : '<p class="vacio">No encontramos productos con ese filtro. Escríbenos y te ayudamos a conseguirlo.</p>';
+  }
+  q.addEventListener('input', pintar);
+  soloDisp.addEventListener('change', pintar);
+  pintar();
+  activarWA();
+
+  // ---- Interfaz ----
+  const header = document.getElementById('top');
+  const onScroll = () => header.classList.toggle('solido', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const hamb = document.getElementById('hamb'), menu = document.getElementById('menu');
+  hamb.addEventListener('click', () => hamb.setAttribute('aria-expanded', menu.classList.toggle('abierto')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('abierto')));
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('ver'); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.rev').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+  document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
